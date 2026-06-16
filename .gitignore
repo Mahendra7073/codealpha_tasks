@@ -1,0 +1,42 @@
+# Python cache and virtual environments
+__pycache__/
+*.py[cod]
+*.pyd
+.Python
+.venv/
+venv/
+env/
+ENV/
+
+# Notebook and test artifacts
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local tool and IDE files
+.kaggle/
+.mplconfig/
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs and temporary files
+*.log
+logs/
+log/
+temp/
+tmp/
+*.tmp
+*.temp
+
+# JavaScript dependencies, if any are added later
+node_modules/
+
+# Miscellaneous local tutorial workspace
+desktop-tutorial/

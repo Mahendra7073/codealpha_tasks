@@ -1,0 +1,21 @@
+feature,importance
+num__present_price,0.65145457
+num__year,0.16479993
+cat__car_name_corolla altis,0.080218144
+cat__fuel_type_Diesel,0.038031384
+num__driven_kms,0.013249643
+cat__car_name_innova,0.004990959
+cat__car_name_creta,0.0049740886
+cat__transmission_Automatic,0.0046686637
+cat__car_name_fortuner,0.003523762
+cat__car_name_i20,0.0035234764
+cat__car_name_ciaz,0.0028463516
+cat__car_name_ertiga,0.0023237306
+cat__car_name_brio,0.0023089454
+cat__car_name_grand i10,0.002272488
+cat__car_name_amaze,0.0020849311
+cat__car_name_city,0.0020803132
+cat__brand_Etios,0.0020527442
+cat__car_name_swift,0.0019122763
+cat__car_name_jazz,0.0014439605
+cat__car_name_verna,0.001381729

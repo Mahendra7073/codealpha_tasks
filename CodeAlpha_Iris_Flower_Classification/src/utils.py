@@ -1,0 +1,79 @@
+
+from __future__ import annotations
+
+import json
+import time
+from pathlib import Path
+from typing import Any, Callable, Iterable
+
+import joblib
+import pandas as pd
+
+
+def ensure_directories(paths: Iterable[Path]) -> None:
+    for path in paths:
+        path.mkdir(parents=True, exist_ok=True)
+
+
+def detect_csv(data_dir: Path, required_columns: list[str]) -> Path:
+    csv_files = sorted(data_dir.rglob("*.csv"))
+    if not csv_files:
+        raise FileNotFoundError(
+            f"No CSV file found in {data_dir}. Download the dataset and place it inside data/raw/."
+        )
+
+    for csv_path in csv_files:
+        df = pd.read_csv(csv_path)
+        if set(required_columns).issubset(df.columns):
+            return csv_path
+
+    searched = "\n".join(str(path) for path in csv_files)
+    raise ValueError(
+        "Unable to find a CSV file with the required columns.\n"
+        f"Expected columns: {required_columns}\nSearched files:\n{searched}"
+    )
+
+
+def save_figure(path: Path, title: str | None = None) -> None:
+    import matplotlib.pyplot as plt
+
+    if title:
+        plt.title(title)
+    plt.tight_layout()
+    _retry_file_operation(lambda: plt.savefig(path, dpi=300, bbox_inches="tight"))
+    plt.close()
+
+
+def write_markdown(path: Path, content: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _retry_file_operation(lambda: path.write_text(content.rstrip() + "\n", encoding="utf-8"))
+
+
+def write_json(path: Path, payload: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _retry_file_operation(lambda: path.write_text(json.dumps(payload, indent=2), encoding="utf-8"))
+
+
+def write_csv(path: Path, frame: pd.DataFrame) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _retry_file_operation(lambda: frame.to_csv(path, index=False))
+
+
+def dump_joblib(path: Path, payload: dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    _retry_file_operation(lambda: joblib.dump(payload, path))
+
+
+def _retry_file_operation(operation: Callable[[], Any], attempts: int = 5, delay_seconds: float = 0.2) -> None:
+    last_error: PermissionError | None = None
+    for attempt in range(attempts):
+        try:
+            operation()
+            return
+        except PermissionError as exc:
+            last_error = exc
+            if attempt == attempts - 1:
+                break
+            time.sleep(delay_seconds * (attempt + 1))
+    if last_error is not None:
+        raise last_error
